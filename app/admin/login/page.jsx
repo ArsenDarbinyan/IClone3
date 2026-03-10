@@ -6,8 +6,8 @@ import { useRouter } from 'next/navigation'
 
 // Default credentials for production
 const DEFAULT_CREDENTIALS = {
-  username: 'admin',
-  password: 'iclone2026'
+  username: 'iclone547894441',
+  password: 'Ad789iclone77880**na54//'
 }
 
 export default function AdminLogin() {
@@ -179,10 +179,10 @@ export default function AdminLogin() {
             transition={{ delay: 0.8 }}
             className="mt-6 p-4 bg-slate-50 rounded-xl text-xs text-slate-600"
           >
-            <p className="font-medium mb-1">Տեստային մուտքեք (ժամային):</p>
+            <p className="font-medium mb-1">Ադմինիստրատորի մուտքանուն:</p>
             <div className="space-y-1">
-              <p><span className="font-mono bg-slate-200 px-2 py-1 rounded">Մածանուն:</span> admin</p>
-              <p><span className="font-mono bg-slate-200 px-2 py-1 rounded">Գաղտնաբառ:</span> iclone2026</p>
+              <p><span className="font-mono bg-slate-200 px-2 py-1 rounded">Մածանուն:</span> iclone547894441</p>
+              <p><span className="font-mono bg-slate-200 px-2 py-1 rounded">Գաղտնաբառ:</span> Ad789iclone77880**na54//</p>
             </div>
           </motion.div>
         </motion.div>

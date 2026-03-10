@@ -4,8 +4,8 @@ import { useRouter } from 'next/navigation'
 
 // Default credentials for production
 const DEFAULT_CREDENTIALS = {
-  username: 'admin',
-  password: 'iclone2026'
+  username: 'iclone547894441',
+  password: 'Ad789iclone77880**na54//'
 }
 
 const AuthContext = createContext()

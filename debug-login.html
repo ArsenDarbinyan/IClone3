@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Debug Login</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; max-width: 600px; margin: 0 auto; }
+        .button { padding: 10px 20px; margin: 10px; background: #007bff; color: white; border: none; cursor: pointer; }
+        .clear { background: #dc3545; }
+        .test { background: #28a745; }
+        .result { margin: 10px 0; padding: 10px; background: #f8f9fa; border-left: 4px solid #007bff; }
+    </style>
+</head>
+<body>
+    <h1>Отладка входа в админ панель</h1>
+    
+    <h2>Текущие учетные данные:</h2>
+    <div class="result">
+        <strong>Логин:</strong> iclone547894441<br>
+        <strong>Пароль:</strong> Ad789iclone77880**na54//
+    </div>
+    
+    <h2>Действия:</h2>
+    
+    <button class="button clear" onclick="clearAuth()">Очистить localStorage</button>
+    <button class="button test" onclick="testLogin()">Проверить логин</button>
+    <button class="button" onclick="goToLogin()">Перейти к входу</button>
+    
+    <div id="results"></div>
+    
+    <script>
+        function addResult(message) {
+            const div = document.createElement('div');
+            div.className = 'result';
+            div.innerHTML = message;
+            document.getElementById('results').appendChild(div);
+        }
+        
+        function clearAuth() {
+            localStorage.removeItem('iclone_admin_auth');
+            addResult('✅ localStorage очищен');
+        }
+        
+        function testLogin() {
+            const username = 'iclone547894441';
+            const password = 'Ad789iclone77880**na54//';
+            
+            addResult(`📝 Проверяем логин: ${username}`);
+            addResult(`🔑 Проверяем пароль: ${password}`);
+            
+            // Simulate login
+            if (username === 'iclone547894441' && password === 'Ad789iclone77880**na54//') {
+                const authData = {
+                    authenticated: true,
+                    loginTime: new Date().toISOString(),
+                    expires: new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString()
+                };
+                
+                localStorage.setItem('iclone_admin_auth', JSON.stringify(authData));
+                addResult('✅ Логин успешен! Данные сохранены в localStorage');
+            } else {
+                addResult('❌ Логин не удался');
+            }
+        }
+        
+        function goToLogin() {
+            window.location.href = '/admin/login';
+        }
+        
+        // Check current state
+        const currentAuth = localStorage.getItem('iclone_admin_auth');
+        if (currentAuth) {
+            addResult('📦 В localStorage есть данные аутентификации');
+            try {
+                const parsed = JSON.parse(currentAuth);
+                addResult(`⏰ Истекают: ${new Date(parsed.expires).toLocaleString()}`);
+            } catch (e) {
+                addResult('❌ Данные в localStorage повреждены');
+            }
+        } else {
+            addResult('📦 В localStorage нет данных аутентификации');
+        }
+    </script>
+</body>
+</html>

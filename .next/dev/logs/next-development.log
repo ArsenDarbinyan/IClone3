@@ -1,0 +1,44 @@
+[00:00:04.985] Server  WARN    ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead. Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+[00:00:06.271] Server  LOG     ✓ Ready in 4.2s
+[00:00:09.804] Server  LOG     ○ Compiling / ...
+[00:00:17.003] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:00:20.974] Browser ERROR   uncaughtError: Error: Hydration failed because the server rendered text didn't match the client. As a result this tree will be regenerated on the client. This can happen if a SSR-ed Client Component used:
+
+- A server/client branch `if (typeof window !== 'undefined')`.
+- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+- Date formatting in a user's locale which doesn't match the server.
+- External changing data without sending a snapshot of it along with the HTML.
+- Invalid HTML tag nesting.
+
+It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+
+https://react.dev/link/hydration-mismatch
+
+  ...
+    <ClientPageRoot Component={function Home} serverProvidedParams={{...}}>
+      <Home params={Promise} searchParams={Promise}>
+        <div>
+          <Hero>
+          <LatestProducts>
+            <motion.div initial="hidden" whileInView="visible" viewport={{once:true, ...}} variants={{hidden:{...}, ...}} ...>
+              <div className="px-4 sm:px..." style={{opacity:0}} ref={function useMotionRef.useCallback}>
+                <motion.div variants={{hidden:{...}, ...}}>
+                  <div style={{opacity:0, ...}} ref={function useMotionRef.useCallback}>
+                    <Title title="Նոր Տեսականի" description="Ցուցադրված..." href="/shop">
+                      <div className="flex flex-...">
+                        <motion.div>
+                        <motion.h2>
+                        <motion.div initial={{opacity:0,y:20}} whileInView={{opacity:1,y:0}} ...>
+                          <div className="flex flex-..." style={{opacity:0, ...}} ref={function useMotionRef.useCallback}>
+                            <p
+                              className="text-slate-600 text-sm sm:text-base lg:text-lg font-medium leading-relaxed ma..."
+                            >
++                             Ցուցադրված է 4 ապրանք ընդհանուր 6-ից
+-                             Ցուցադրված է 0 ապրանք ընդհանուր 0-ից
+                            ...
+                ...
+          ...
+
+[00:00:22.786] Server  ERROR   ⨯ "upstream image response failed for" "https://images.unsplash.com/photo-1598300030182-194d5f842463?w=400" 404
+[00:00:37.926] Server  ERROR   ⨯ "upstream image response failed for" "https://images.unsplash.com/photo-1598300030182-194d5f842463?w=400" 404
+[00:00:41.071] Server  ERROR   ⨯ "upstream image response failed for" "https://images.unsplash.com/photo-1598300030182-194d5f842463?w=400" 404

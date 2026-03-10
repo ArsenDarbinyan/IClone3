@@ -2,8 +2,8 @@ import { NextResponse } from 'next/server'
 
 // Simple admin credentials (in real app, use proper authentication)
 const ADMIN_CREDENTIALS = {
-  username: 'admin',
-  password: 'admin123'
+  username: 'iclone547894441',
+  password: 'Ad789iclone77880**na54//'
 }
 
 export async function POST(request) {

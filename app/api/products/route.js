@@ -1,9 +1,18 @@
 import { NextResponse } from 'next/server'
-import { getProducts, setProducts, addProduct, updateProduct, deleteProduct } from '@/lib/sharedProducts'
+import database from '@/lib/database'
 
 // GET all products
 export async function GET() {
-  return NextResponse.json(getProducts())
+  try {
+    const products = database.getProducts()
+    return NextResponse.json(products)
+  } catch (error) {
+    console.error('Error fetching products:', error)
+    return NextResponse.json(
+      { error: 'Failed to fetch products' },
+      { status: 500 }
+    )
+  }
 }
 
 // POST new product
@@ -30,9 +39,8 @@ export async function POST(request) {
       images = ['/placeholder-product.jpg']
     }
 
-    // Create new product with ID and timestamp
-    const newProduct = {
-      id: Date.now().toString(),
+    // Create new product with database
+    const newProduct = database.addProduct({
       name: body.name,
       description: body.description || '',
       price: parseFloat(body.price),
@@ -42,24 +50,20 @@ export async function POST(request) {
       inStock: body.inStock !== false,
       stock: body.stock || 0,
       featured: body.featured || false,
-      storeId: 'default-store', // Add default store ID
+      storeId: 'default-store',
       store: {
         id: 'default-store',
-        name: 'Default Store',
-        username: 'default',
+        name: 'IClone EVN Store',
+        username: 'iclone',
         logo: '/placeholder-store-logo.png',
-        email: 'store@example.com',
-        contact: '+1234567890'
+        email: 'store@iclone.com',
+        contact: '+37410223344'
       },
-      createdAt: new Date().toISOString(),
-      updatedAt: new Date().toISOString(),
       rating: []
-    }
+    })
     
-    console.log('📦 New product created:', newProduct)
-
-    addProduct(newProduct)
-    console.log('✅ Product added to storage')
+    console.log('📦 New product created in database:', newProduct)
+    console.log('✅ Product saved to database')
     
     return NextResponse.json(newProduct, { status: 201 })
   } catch (error) {
@@ -75,7 +79,7 @@ export async function PUT(request) {
   try {
     const { id, ...updateData } = await request.json()
     
-    const updatedProduct = updateProduct(id, updateData)
+    const updatedProduct = database.updateProduct(id, updateData)
     if (!updatedProduct) {
       return NextResponse.json(
         { error: 'Product not found' },
@@ -105,7 +109,7 @@ export async function DELETE(request) {
       )
     }
 
-    const deletedProduct = deleteProduct(id)
+    const deletedProduct = database.deleteProduct(id)
     if (!deletedProduct) {
       return NextResponse.json(
         { error: 'Product not found' },

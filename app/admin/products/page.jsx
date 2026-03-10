@@ -4,7 +4,7 @@ import { motion } from 'framer-motion'
 import { Plus, Edit2, Trash2, Save, X, Package, Tag, DollarSign, Box, Star, Search, Filter, TestTube } from 'lucide-react'
 import { AuthProvider, useAuth } from '@/components/admin/AdminAuth'
 import { useDispatch, useSelector } from 'react-redux'
-import { addProduct } from '@/lib/features/product/productSlice'
+import { addProductViaAPI } from '@/lib/features/product/productSlice'
 
 function AdminProductsContent() {
   const { logout } = useAuth()
@@ -78,6 +78,30 @@ function AdminProductsContent() {
     }
   }
 
+  const seedProducts = async () => {
+    console.log('🌱 Seeding initial products...')
+    try {
+      const response = await fetch('/api/seed', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' }
+      })
+      
+      const data = await response.json()
+      
+      if (response.ok) {
+        console.log('✅ Products seeded:', data.message)
+        fetchProducts()
+        alert(data.message)
+      } else {
+        console.log('❌ Failed to seed products:', data.error)
+        alert('Սխալ: ' + data.error)
+      }
+    } catch (error) {
+      console.error('💥 Error seeding products:', error)
+      alert('Սխալ կապի հետ')
+    }
+  }
+
   const handleSubmit = async (e) => {
     e.preventDefault()
     console.log('🚀 Form submission started')
@@ -131,8 +155,12 @@ function AdminProductsContent() {
           // Update existing product
           dispatch({ type: 'product/updateProduct', payload: responseData })
         } else {
-          // Add new product
-          dispatch(addProduct(responseData))
+          // Add new product using the async thunk
+          dispatch(addProductViaAPI(productData)).unwrap().then(() => {
+            console.log('✅ Product added to Redux store')
+          }).catch(error => {
+            console.error('❌ Failed to add product to Redux:', error)
+          })
         }
         fetchProducts()
         setShowForm(false)
@@ -235,9 +263,12 @@ function AdminProductsContent() {
           <button onClick={logout} className="px-6 py-3 bg-slate-900 text-white rounded-xl font-black uppercase tracking-wider hover:bg-slate-800 transition-colors">Ելք</button>
         </div>
 
-        <div className="mb-8 flex gap-4">
+        <div className="mb-8 flex gap-4 flex-wrap">
           <button onClick={() => setShowForm(true)} className="flex items-center gap-2 px-6 py-3 bg-green-600 text-white rounded-xl font-black uppercase tracking-wider hover:bg-green-700 transition-colors">
             <Plus size={20} />Նոր Ապրանք
+          </button>
+          <button onClick={seedProducts} className="flex items-center gap-2 px-6 py-3 bg-purple-600 text-white rounded-xl font-black uppercase tracking-wider hover:bg-purple-700 transition-colors">
+            <Package size={20} />Սկզբնական Ապրանքներ
           </button>
           <button onClick={createTestProduct} className="flex items-center gap-2 px-6 py-3 bg-blue-600 text-white rounded-xl font-black uppercase tracking-wider hover:bg-blue-700 transition-colors">
             <TestTube size={20} />Ստեղծել Թեստային Ապրանք
