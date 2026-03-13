@@ -1,7 +1,0 @@
-{
-  "version": 3,
-  "sources": [],
-  "sections": [
-    {"offset": {"line": 4, "column": 0}, "map": {"version":3,"sources":["file:///C:/Users/User/Desktop/uploads/IClone3-main%202/IClone3-main/app/admin/layout.jsx"],"sourcesContent":["'use client'\nimport { usePathname } from 'next/navigation'\n\nexport default function AdminLayout({ children }) {\n    const pathname = usePathname()\n\n    // Для страницы входа не используем дополнительную обертку\n    if (pathname === '/admin/login') {\n        return children\n    }\n\n    return (\n        <div className=\"min-h-screen bg-slate-50\">\n            {children}\n        </div>\n    )\n}\n"],"names":[],"mappings":";;;;;AACA;;;AADA;;AAGe,SAAS,YAAY,EAAE,QAAQ,EAAE;;IAC5C,MAAM,WAAW,IAAA,oJAAW;IAE5B,0DAA0D;IAC1D,IAAI,aAAa,gBAAgB;QAC7B,OAAO;IACX;IAEA,qBACI,6LAAC;QAAI,WAAU;kBACV;;;;;;AAGb;GAbwB;;QACH,oJAAW;;;KADR"}},
-    {"offset": {"line": 44, "column": 0}, "map": {"version":3,"sources":["file:///C:/Users/User/Desktop/uploads/IClone3-main%202/IClone3-main/node_modules/next/navigation.js"],"sourcesContent":["module.exports = require('./dist/client/components/navigation')\n"],"names":[],"mappings":"AAAA,OAAO,OAAO","ignoreList":[0]}}]
-}
