@@ -1,0 +1,6 @@
+{
+  "version": 3,
+  "sources": [],
+  "sections": [
+    {"offset": {"line": 22, "column": 0}, "map": {"version":3,"sources":["file:///C:/Users/User/Desktop/uploads/IClone3-main%202/IClone3-main/app/admin/login/page.jsx"],"sourcesContent":["export default function AdminLogin() {\n  return (\n    <div style={{ padding: '20px', textAlign: 'center' }}>\n      <h1>Admin Login Page</h1>\n      <p>This is a test page</p>\n      <button onClick={() => alert('Button works!')}>Test Button</button>\n    </div>\n  )\n}\n"],"names":[],"mappings":";;;;;;AAAe,SAAS;IACtB,qBACE,8OAAC;QAAI,OAAO;YAAE,SAAS;YAAQ,WAAW;QAAS;;0BACjD,8OAAC;0BAAG;;;;;;0BACJ,8OAAC;0BAAE;;;;;;0BACH,8OAAC;gBAAO,SAAS,IAAM,MAAM;0BAAkB;;;;;;;;;;;;AAGrD"}}]
+}

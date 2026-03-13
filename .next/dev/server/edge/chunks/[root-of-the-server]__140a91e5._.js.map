@@ -1,0 +1,6 @@
+{
+  "version": 3,
+  "sources": [],
+  "sections": [
+    {"offset": {"line": 16, "column": 0}, "map": {"version":3,"sources":["turbopack:///[project]/middleware.js"],"sourcesContent":["import { NextResponse } from 'next/server'\nimport { NextRequest } from 'next/server'\n\n// Authentication middleware for admin routes\nexport function middleware(request) {\n  const { pathname } = request.nextUrl\n\n  // Check if trying to access admin routes\n  if (pathname.startsWith('/admin') && pathname !== '/admin/login') {\n    // Check authentication in localStorage (this will be checked on client side)\n    // For now, allow the request to continue and let client handle auth\n    return NextResponse.next()\n  }\n\n  // Allow all other routes\n  return NextResponse.next()\n}\n\nexport const config = {\n  matcher: '/admin/:path*'\n}\n"],"names":[],"mappings":";;;;;;AAAA;AAAA;;;AAIO,SAAS,WAAW,OAAO;IAChC,MAAM,EAAE,QAAQ,EAAE,GAAG,QAAQ,OAAO;IAEpC,yCAAyC;IACzC,IAAI,SAAS,UAAU,CAAC,aAAa,aAAa,gBAAgB;QAChE,6EAA6E;QAC7E,oEAAoE;QACpE,OAAO,gMAAY,CAAC,IAAI;IAC1B;IAEA,yBAAyB;IACzB,OAAO,gMAAY,CAAC,IAAI;AAC1B;AAEO,MAAM,SAAS;IACpB,SAAS;AACX"}}]
+}

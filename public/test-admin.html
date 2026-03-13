@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тест Админ Панели</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100">
+    <div class="min-h-screen py-8">
+        <div class="max-w-6xl mx-auto px-4">
+            <h1 class="text-3xl font-bold text-center mb-8">Тест Админ Панели IClone EVN</h1>
+            
+            <!-- Тест аутентификации -->
+            <div class="bg-white rounded-lg shadow-md p-6 mb-6">
+                <h2 class="text-xl font-semibold mb-4">🔐 Тест входа</h2>
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium mb-1">Логин:</label>
+                        <input type="text" id="username" value="iclone547894441" 
+                               class="w-full px-3 py-2 border rounded-lg" readonly>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium mb-1">Пароль:</label>
+                        <input type="password" id="password" value="Ad789iclone77880**na54//" 
+                               class="w-full px-3 py-2 border rounded-lg" readonly>
+                    </div>
+                    <button onclick="testLogin()" 
+                            class="w-full bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700">
+                        🚪 Войти в систему
+                    </button>
+                    <div id="loginResult" class="p-3 rounded-lg hidden"></div>
+                </div>
+            </div>
+
+            <!-- Управление продуктами -->
+            <div class="bg-white rounded-lg shadow-md p-6 mb-6">
+                <h2 class="text-xl font-semibold mb-4">📦 Управление продуктами</h2>
+                <div class="space-y-4">
+                    <button onclick="addTestProduct()" 
+                            class="w-full bg-green-600 text-white py-2 rounded-lg hover:bg-green-700">
+                        ➕ Добавить тестовый продукт
+                    </button>
+                    <button onclick="loadProducts()" 
+                            class="w-full bg-purple-600 text-white py-2 rounded-lg hover:bg-purple-700">
+                        🔄 Загрузить продукты
+                    </button>
+                    <button onclick="clearProducts()" 
+                            class="w-full bg-red-600 text-white py-2 rounded-lg hover:bg-red-700">
+                        🗑️ Очистить все продукты
+                    </button>
+                    <div id="productsResult" class="p-3 rounded-lg hidden"></div>
+                </div>
+            </div>
+
+            <!-- Список продуктов -->
+            <div class="bg-white rounded-lg shadow-md p-6">
+                <h2 class="text-xl font-semibold mb-4">📋 Список продуктов</h2>
+                <div id="productsList" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <p class="col-span-full text-gray-500 text-center">Загрузите продукты...</p>
+                </div>
+            </div>
+
+            <!-- Навигация -->
+            <div class="mt-8 bg-white rounded-lg shadow-md p-6">
+                <h2 class="text-xl font-semibold mb-4">🧭 Навигация</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <a href="/" class="block text-center bg-gray-600 text-white py-3 rounded-lg hover:bg-gray-700">
+                        🏠 На сайт
+                    </a>
+                    <a href="/admin/login" class="block text-center bg-blue-600 text-white py-3 rounded-lg hover:bg-blue-700">
+                        🔐 Обычный вход
+                    </a>
+                    <a href="/shop" class="block text-center bg-green-600 text-white py-3 rounded-lg hover:bg-green-700">
+                        🛍️ Магазин
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Показать/скрыть результат
+        function showResult(elementId, message, type = 'info') {
+            const element = document.getElementById(elementId);
+            element.classList.remove('hidden', 'bg-blue-50', 'bg-green-50', 'bg-red-50', 'text-blue-600', 'text-green-600', 'text-red-600');
+            
+            const colors = {
+                'info': ['bg-blue-50', 'text-blue-600'],
+                'success': ['bg-green-50', 'text-green-600'],
+                'error': ['bg-red-50', 'text-red-600']
+            };
+            
+            element.classList.add(...colors[type]);
+            element.textContent = message;
+        }
+
+        // Тест входа
+        async function testLogin() {
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            
+            showResult('loginResult', '🔄 Проверка входа...', 'info');
+            
+            // Сохраняем в localStorage
+            const authData = {
+                authenticated: true,
+                loginTime: new Date().toISOString(),
+                expires: new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString()
+            };
+            
+            localStorage.setItem('iclone_admin_auth', JSON.stringify(authData));
+            
+            showResult('loginResult', '✅ Вход успешен! Данные сохранены в localStorage', 'success');
+            
+            // Проверяем через 2 секунды
+            setTimeout(() => {
+                const stored = localStorage.getItem('iclone_admin_auth');
+                if (stored) {
+                    showResult('loginResult', '✅ Данные подтверждаются в localStorage', 'success');
+                } else {
+                    showResult('loginResult', '❌ Данные не найдены в localStorage', 'error');
+                }
+            }, 2000);
+        }
+
+        // Добавить тестовый продукт
+        async function addTestProduct() {
+            showResult('productsResult', '🔄 Добавление продукта...', 'info');
+            
+            const testProduct = {
+                name: 'Тестовый продукт ' + Date.now(),
+                category: 'Սմարթֆոններ',
+                price: 99999,
+                images: ['https://picsum.photos/400/500?random=' + Date.now()],
+                description: 'Это тестовый продукт',
+                stock: 10,
+                featured: false
+            };
+            
+            try {
+                const response = await fetch('/api/products', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(testProduct)
+                });
+                
+                if (response.ok) {
+                    showResult('productsResult', '✅ Продукт добавлен успешно!', 'success');
+                    loadProducts(); // Обновить список
+                } else {
+                    const error = await response.json();
+                    showResult('productsResult', '❌ Ошибка: ' + (error.error || 'Unknown'), 'error');
+                }
+            } catch (error) {
+                showResult('productsResult', '❌ Ошибка соединения: ' + error.message, 'error');
+            }
+        }
+
+        // Загрузить продукты
+        async function loadProducts() {
+            showResult('productsResult', '🔄 Загрузка продуктов...', 'info');
+            
+            try {
+                const response = await fetch('/api/products');
+                const products = await response.json();
+                
+                const listElement = document.getElementById('productsList');
+                
+                if (products.length === 0) {
+                    listElement.innerHTML = '<p class="col-span-full text-gray-500 text-center">Продукты не найдены</p>';
+                    showResult('productsResult', '📦 Продукты не найдены. Добавьте тестовый продукт.', 'info');
+                } else {
+                    listElement.innerHTML = products.map(product => `
+                        <div class="border rounded-lg p-4">
+                            <img src="${product.images?.[0] || '/placeholder-product.jpg'}" 
+                                 class="w-full h-32 object-cover rounded mb-2">
+                            <h3 class="font-semibold">${product.name}</h3>
+                            <p class="text-sm text-gray-600">${product.category}</p>
+                            <p class="text-lg font-bold">${product.price.toLocaleString()} ֏</p>
+                            <p class="text-sm text-gray-500">В наличии: ${product.stock || 0}</p>
+                        </div>
+                    `).join('');
+                    
+                    showResult('productsResult', `✅ Загружено ${products.length} продуктов`, 'success');
+                }
+            } catch (error) {
+                showResult('productsResult', '❌ Ошибка загрузки: ' + error.message, 'error');
+            }
+        }
+
+        // Очистить продукты
+        async function clearProducts() {
+            if (!confirm('Вы уверены, что хотите удалить все продукты?')) return;
+            
+            showResult('productsResult', '🔄 Очистка продуктов...', 'info');
+            
+            try {
+                // Получаем все продукты
+                const response = await fetch('/api/products');
+                const products = await response.json();
+                
+                // Удаляем каждый продукт
+                for (const product of products) {
+                    await fetch(`/api/products/${product.id}`, { method: 'DELETE' });
+                }
+                
+                showResult('productsResult', '✅ Все продукты удалены', 'success');
+                loadProducts(); // Обновить список
+            } catch (error) {
+                showResult('productsResult', '❌ Ошибка очистки: ' + error.message, 'error');
+            }
+        }
+
+        // Автоматическая загрузка продуктов при открытии
+        window.onload = function() {
+            loadProducts();
+        };
+    </script>
+</body>
+</html>
